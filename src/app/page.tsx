@@ -1,25 +1,24 @@
 import LinkCard from "@/components/LinkCard";
 import ProfileHeader from "@/components/ProfileHeader";
 
-// TODO: 보여 주기용 더미 데이터 — 나중에 실제 내용으로 교체
 const profile = {
-  name: "김클로",
-  bio: "세계 최강 바이브코더",
-  imageSrc: "/profile-placeholder.svg",
+  name: "임승현",
+  bio: "공인회계사 | 요즘에는 AI 개발에 관심이 많아요",
+  imageSrc: "/profile_syim.jpg",
 };
 
 const links = [
-  { title: "GitHub", url: "https://github.com" },
-  { title: "LinkedIn", url: "https://www.linkedin.com" },
-  { title: "Blog", url: "https://example.com" },
+  { title: "💻 깃허브", url: "https://www.github.com/goodyimsse" },
+  { title: "📝 블로그", url: "https://blog.naver.com/goodyimsse" },
+  { title: "✉️ 이메일", url: "mailto:goodyimsse@gmail.com" },
 ];
 
 export default function Home() {
   return (
-    <div className="flex flex-1 justify-center bg-zinc-50 px-5 py-14 dark:bg-black">
+    <div className="flex flex-1 justify-center px-5 pb-16 pt-20 sm:pt-28">
       <main className="flex w-full max-w-md flex-col items-center">
         <ProfileHeader {...profile} />
-        <ul className="mt-10 flex w-full flex-col gap-4">
+        <ul className="mt-10 flex w-full flex-col gap-3.5">
           {links.map((link) => (
             <li key={link.title}>
               <LinkCard {...link} />

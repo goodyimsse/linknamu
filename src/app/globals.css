@@ -4,25 +4,46 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fdf6ee;
+  --foreground: #292524;
+  /* 따뜻한 톤의 부드러운 그라데이션 (살구 → 크림 → 로즈) */
+  --bg-gradient:
+    radial-gradient(60rem 40rem at 10% -10%, #ffd8b5 0%, transparent 60%),
+    radial-gradient(50rem 40rem at 110% 20%, #ffd3d6 0%, transparent 55%),
+    radial-gradient(50rem 40rem at 50% 120%, #ffe7c2 0%, transparent 60%),
+    linear-gradient(160deg, #fff8f1 0%, #fdeee4 50%, #fbe6e4 100%);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-pretendard), system-ui, -apple-system, sans-serif;
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --background: #1a1412;
+  --foreground: #f5efe9;
+  /* 어두운 화면에서도 따뜻함이 남도록 호박·로즈빛을 은은하게 */
+  --bg-gradient:
+    radial-gradient(60rem 40rem at 10% -10%, rgb(180 83 9 / 0.28) 0%, transparent 60%),
+    radial-gradient(50rem 40rem at 110% 20%, rgb(190 18 60 / 0.2) 0%, transparent 55%),
+    radial-gradient(50rem 40rem at 50% 120%, rgb(217 119 6 / 0.16) 0%, transparent 60%),
+    linear-gradient(160deg, #1c1513 0%, #1a1311 50%, #1d1416 100%);
   color-scheme: dark;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+}
+
+/* 스크롤해도 배경이 고정되도록 별도 레이어로 깔아 둔다 (모바일 Safari 대응) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg-gradient);
 }

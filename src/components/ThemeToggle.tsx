@@ -26,7 +26,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={isDark ? "밝은 화면으로 전환" : "어두운 화면으로 전환"}
-      className="fixed right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-zinc-300 bg-white text-zinc-700 shadow-sm transition hover:scale-105 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+      className="fixed right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-white/45 text-stone-700 shadow-[0_6px_20px_-10px_rgb(154_52_18/0.35)] backdrop-blur-xl transition hover:scale-105 hover:bg-white/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400 dark:border-white/10 dark:bg-white/[0.06] dark:text-stone-200 dark:hover:bg-white/10"
     >
       {isDark ? (
         // 해 아이콘
