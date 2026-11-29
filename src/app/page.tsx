@@ -1,4 +1,4 @@
-import LinkCard from "@/components/LinkCard";
+import LinkList from "@/components/LinkList";
 import ProfileHeader from "@/components/ProfileHeader";
 
 const profile = {
@@ -7,24 +7,13 @@ const profile = {
   imageSrc: "/profile_syim.jpg",
 };
 
-const links = [
-  { title: "💻 깃허브", url: "https://www.github.com/goodyimsse" },
-  { title: "📝 블로그", url: "https://blog.naver.com/goodyimsse" },
-  { title: "✉️ 이메일", url: "mailto:goodyimsse@gmail.com" },
-];
-
 export default function Home() {
   return (
     <div className="flex flex-1 justify-center px-5 pb-16 pt-20 sm:pt-28">
       <main className="flex w-full max-w-md flex-col items-center">
         <ProfileHeader {...profile} />
-        <ul className="mt-10 flex w-full flex-col gap-3.5">
-          {links.map((link) => (
-            <li key={link.title}>
-              <LinkCard {...link} />
-            </li>
-          ))}
-        </ul>
+        {/* 링크 목록은 src/lib/links.ts에서 관리 */}
+        <LinkList />
       </main>
     </div>
   );
